@@ -1,0 +1,21 @@
+Using the Gauss–Jordan elimination method, solve the system of linear
+
+equations
+
+x + 2y + 3z = 14,
+
+2x − y + z = 3,
+
+3x + y + 2z = 13.
+
+Develop a MATLAB program that performs the Gauss–Jordan row operations
+
+on the augmented matrix and reduces it to the form [I | X], where I is the identity
+
+matrix and X contains the solution.
+
+The program should also verify the solution by computing AX − B.
+
+Submit the MATLAB source code, augmented matrix, intermediate/final row-
+
+reduced matrix, solution vector, verification result, screenshots, and conclusion.
