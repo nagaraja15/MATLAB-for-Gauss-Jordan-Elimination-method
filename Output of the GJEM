@@ -1,0 +1,43 @@
+>> gauss_jordan_solver
+------------------------------------------------------------
+              GAUSS-JORDAN ELIMINATION METHOD               
+------------------------------------------------------------
+
+Initial Augmented Matrix [A | B]:
+     1     2     3    14
+     2    -1     1     3
+     3     1     2    13
+
+Intermediate Matrix after eliminating Column 1:
+     1     2     3    14
+     0    -5    -5   -25
+     0    -5    -7   -29
+
+Intermediate Matrix after eliminating Column 2:
+     1     0     1     4
+     0     1     1     5
+     0     0    -2    -4
+
+Intermediate Matrix after eliminating Column 3:
+     1     0     0     2
+     0     1     0     3
+     0     0     1     2
+
+============================================================
+Final Reduced Row Echelon Form [I | X]:
+     1     0     0     2
+     0     1     0     3
+     0     0     1     2
+
+Solution Vector X:
+  x = 2.0000
+  y = 3.0000
+  z = 2.0000
+
+Verification Vector (AX - B):
+     0
+     0
+     0
+
+Status: VERIFICATION SUCCESSFUL (AX - B = 0 within machine precision)
+------------------------------------------------------------
