@@ -1,0 +1,66 @@
+% =========================================================================
+% Script: gauss_jordan_solver.m
+% =========================================================================
+clear; clc; format compact;
+
+% 1. Define Coefficient Matrix A and Right-Hand Side Vector B
+A = [1,  2, 3;
+     2, -1, 1;
+     3,  1, 2];
+
+B = [14; 3; 13];
+
+% 2. Form Augmented Matrix [A | B]
+Aug = [A, B];
+[n, ~] = size(Aug);
+
+disp('============================================================');
+disp('              GAUSS-JORDAN ELIMINATION METHOD               ');
+disp('============================================================');
+fprintf('\nInitial Augmented Matrix [A | B]:\n');
+disp(Aug);
+
+% 3. Gauss-Jordan Elimination Process
+for i = 1:n
+    % Normalize pivot row to make the pivot element equal to 1
+    pivot = Aug(i, i);
+    if abs(pivot) < 1e-12
+        error('Zero pivot encountered. Row exchange needed.');
+    end
+    Aug(i, :) = Aug(i, :) / pivot;
+    
+    % Eliminate all other elements in column i
+    for j = 1:n
+        if i ~= j
+            factor = Aug(j, i);
+            Aug(j, :) = Aug(j, :) - factor * Aug(i, :);
+        end
+    end
+    
+    fprintf('Intermediate Matrix after eliminating Column %d:\n', i);
+    disp(Aug);
+end
+
+% 4. Solution Extraction
+disp('============================================================');
+disp('Final Reduced Row Echelon Form [I | X]:');
+disp(Aug);
+
+X = Aug(:, end);
+disp('Solution Vector X:');
+fprintf('  x = %.4f\n', X(1));
+fprintf('  y = %.4f\n', X(2));
+fprintf('  z = %.4f\n', X(3));
+
+% 5. Verification: Compute Residual R = AX - B
+residual = A * X - B;
+
+fprintf('\nVerification Vector (AX - B):\n');
+disp(residual);
+
+if max(abs(residual)) < 1e-10
+    disp('Status: VERIFICATION SUCCESSFUL (AX - B = 0 within machine precision)');
+else
+    disp('Status: VERIFICATION FAILED');
+end
+disp('============================================================');
